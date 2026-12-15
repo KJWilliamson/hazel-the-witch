@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Hazel the Witch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+  button, input { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --sky-1:#8fd8e8; --sky-2:#c9b8f5; --sky-3:#f7c8e0;
+    --ink:#241243; --ink-soft:#4b3577;
+    --cabinet:#5b2a86; --cabinet-deep:#33154f; --cabinet-edge:#1b0f3a;
+    --purple:#5b2a86; --purple-deep:#3c1a5e;
+    --magenta:#d81b74; --magenta-deep:#a81257;
+    --bulb:#ffd94d; --bulb-off:#f2a541;
+    --panel:#fff6e8; --panel-ink:#2b1650;
+    --card:#fffaf0; --card-ink:#2b1650;
+    --teal-pop:#58a83c;
+    --shadow:rgba(27,15,58,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sky-1:#120a33; --sky-2:#241254; --sky-3:#3d1663;
+      --ink:#f4ecff; --ink-soft:#c9b8f5;
+      --panel:#241254; --panel-ink:#f4ecff;
+      --card:#fff6e8; --card-ink:#2b1650;
+      --shadow:rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Fredoka",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 50% -8%, var(--sky-3) 0%, transparent 60%),
+      linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 55%,var(--sky-3) 130%);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars i{position:absolute;border-radius:50%;background:#fff;opacity:.85;animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+  main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:18px 14px 56px}
+  .intro{text-align:center;margin:4px 8px 16px}
+  .intro h1{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:clamp(1.7rem,6vw,2.5rem);margin:0;letter-spacing:.02em;color:var(--ink);
+    text-shadow:0 3px 0 rgba(216,27,116,.35)}
+  .intro p{margin:6px 0 0;font-size:1.05rem;font-weight:500;color:var(--ink-soft)}
+
+  /* ---------- Cabinet ---------- */
+  .machine{position:relative;max-width:600px;margin:0 auto}
+  .cabinet{
+    position:relative;
+    background:
+      radial-gradient(620px 240px at 50% -4%, rgba(255,214,120,.22) 0%, transparent 62%),
+      linear-gradient(180deg,var(--cabinet) 0%,var(--cabinet-deep) 100%);
+    border:5px solid var(--cabinet-edge);
+    border-radius:190px 190px 26px 26px;
+    box-shadow:0 24px 50px var(--shadow), inset 0 0 0 3px rgba(255,217,77,.4), inset 0 0 0 7px rgba(27,15,58,.35), inset 0 -18px 30px rgba(0,0,0,.25);
+    padding:14px 34px 0;
+  }
+  /* side bulb columns */
+  .bulbs-side{position:absolute;top:150px;bottom:120px;width:16px;display:flex;flex-direction:column;justify-content:space-between;z-index:3}
+  .bulbs-side.left{left:8px}.bulbs-side.right{right:8px}
+  .bulb{width:15px;height:15px;border-radius:50%;background:var(--bulb);
+    border:2px solid var(--cabinet-edge);
+    box-shadow:0 0 10px 2px rgba(255,217,77,.85), inset -2px -3px 0 rgba(242,165,65,.7);
+    animation:chase 1s steps(1) infinite}
+  .bulb:nth-child(even){animation-delay:.5s}
+  @keyframes chase{0%,49%{background:var(--bulb);box-shadow:0 0 12px 3px rgba(255,217,77,.95), inset -2px -3px 0 rgba(242,165,65,.7)}
+    50%,100%{background:var(--bulb-off);box-shadow:0 0 2px 0 rgba(255,217,77,.25), inset -2px -3px 0 rgba(0,0,0,.2)}}
+  .machine.thinking .bulb{animation-duration:.28s}
+
+  /* sign */
+  .sign{position:relative;text-align:center;padding:16px 10px 10px}
+  .sign .bulbs-top{display:flex;justify-content:center;gap:14px;margin-bottom:2px}
+  .sign-name{
+    font-family:"Lilita One","Arial Black",sans-serif;font-size:clamp(3rem,13vw,4.6rem);line-height:1;letter-spacing:.06em;
+    color:#fff6e8;
+    text-shadow:0 4px 0 var(--magenta-deep),0 8px 0 var(--purple-deep),0 12px 22px rgba(0,0,0,.45);
+  }
+  .sign-name span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+  .sign-name span:nth-child(2n){animation-delay:.18s}
+  .sign-name span:nth-child(3n){animation-delay:.36s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+  .sign-sub{margin-top:6px;font-weight:600;letter-spacing:.18em;font-size:.7rem;color:#bff3f7;text-transform:uppercase}
+
+  /* glass booth */
+  .booth{
+    position:relative;margin:10px 2px 0;border:5px solid var(--cabinet-edge);
+    border-radius:150px 150px 18px 18px;overflow:hidden;background:#2a1258;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.55);
+  }
+  .booth svg{display:block;width:100%;height:auto}
+  .booth::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 28%,transparent 45%)}
+  .speech{
+    position:absolute;top:44px;right:18px;max-width:54%;z-index:4;
+    background:#fffaf0;color:#2b1650;border:3px solid var(--cabinet-edge);border-radius:16px;
+    padding:8px 12px;font-weight:600;font-size:.95rem;line-height:1.25;
+    transform:scale(0) rotate(4deg);transform-origin:bottom left;transition:transform .28s cubic-bezier(.34,1.8,.5,1);
+    box-shadow:0 6px 0 rgba(0,0,0,.25);
+  }
+  .speech::after{content:"";position:absolute;left:16px;bottom:-11px;width:16px;height:16px;background:#fffaf0;
+    border-right:3px solid var(--cabinet-edge);border-bottom:3px solid var(--cabinet-edge);transform:rotate(48deg) skew(12deg,12deg)}
+  .speech.show{transform:scale(1) rotate(-1deg)}
+
+  /* character animation hooks */
+  .hazel-head{transform-origin:260px 210px;animation:headBob 3.6s ease-in-out infinite}
+  @keyframes headBob{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-4px)}}
+  .machine.thinking .hazel-head{animation:headNod .55s ease-in-out infinite}
+  @keyframes headNod{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-2deg) translateY(7px)}}
+  #pupils{transition:transform .18s ease-out}
+  .machine.thinking .eye-glow{opacity:1}
+  .eye-glow{opacity:0;transition:opacity .3s}
+  #brewSwirl{transform-origin:260px 352px;animation:swirl 9s linear infinite}
+  .machine.thinking #brewSwirl{animation-duration:1.1s}
+  @keyframes swirl{to{transform:rotate(360deg)}}
+  #brewGlow{animation:glowPulse 2.6s ease-in-out infinite}
+  .machine.thinking #brewGlow{animation-duration:.6s}
+  @keyframes glowPulse{0%,100%{opacity:.35}50%{opacity:.85}}
+  .twinkle-star{animation:twinkle 2.2s ease-in-out infinite;transform-origin:center}
+  .twinkle-star:nth-child(odd){animation-delay:1.1s}
+  .bubble{transform-box:fill-box;transform-origin:center;animation:bubbleFloat 2.8s ease-in-out infinite}
+  .bubble:nth-of-type(odd){animation-delay:1.2s}
+  @keyframes bubbleFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.12)}}
+  .steam{animation:steamCurl 3.8s ease-in-out infinite}
+  .steam:nth-of-type(2){animation-delay:1.4s}
+  @keyframes steamCurl{0%,100%{opacity:.35;transform:translateY(2px)}50%{opacity:.85;transform:translateY(-7px)}}
+
+  /* ---------- the transformation ---------- */
+  #formBeauty,#formCrone{transition:opacity .45s ease, filter .3s ease}
+  #sharedCauldron{transition:opacity .45s ease}
+  .machine.transformed #sharedCauldron{opacity:0}
+  .machine.thinking #sharedCauldron{animation:beautyVeil 2.85s ease forwards}
+  #formCrone{opacity:0}
+  .machine.transformed #formBeauty{opacity:0}
+  .machine.transformed #formCrone{opacity:1}
+  .machine.thinking #formBeauty{animation:beautyVeil 2.85s ease forwards}
+  .machine.thinking #formCrone{animation:croneReveal 2.85s ease forwards}
+  @keyframes beautyVeil{0%,26%{opacity:1}46%,100%{opacity:0}}
+  @keyframes croneReveal{0%,48%{opacity:0}70%,100%{opacity:1}}
+  #smokeLayer{opacity:0;pointer-events:none}
+  .machine.thinking #smokeLayer{opacity:1}
+  .smoke-puff{transform-box:fill-box;transform-origin:center;opacity:0}
+  .machine.thinking .smoke-puff{animation:billow 2.85s ease-in-out forwards}
+  .machine.thinking .smoke-puff:nth-child(3n){animation-delay:.14s}
+  .machine.thinking .smoke-puff:nth-child(4n){animation-delay:.26s}
+  .machine.thinking .smoke-puff:nth-child(5n){animation-delay:.08s}
+  @keyframes billow{
+    0%{opacity:0;transform:translateY(30px) scale(.45)}
+    28%{opacity:.97;transform:translateY(2px) scale(1.12)}
+    52%{opacity:1;transform:translateY(-12px) scale(1.32)}
+    78%{opacity:.6;transform:translateY(-32px) scale(1.48)}
+    100%{opacity:0;transform:translateY(-52px) scale(1.62)}
+  }
+  .flame{transform-box:fill-box;transform-origin:50% 92%;animation:flick 1.05s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1) rotate(-2.5deg)}50%{transform:scale(1.1,1.24) rotate(2.5deg)}}
+
+  /* ---------- crone figure animation (same booth, drawn figure) ---------- */
+  .crone-head{transform-origin:260px 205px;animation:croneSway 4.4s ease-in-out infinite}
+  @keyframes croneSway{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-3px)}}
+  .machine.thinking .crone-head{animation:croneNod .6s ease-in-out infinite}
+  @keyframes croneNod{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(2.4deg) translateY(6px)}}
+  .crone-eyes{transform-box:fill-box;transform-origin:center;animation:croneBlink 4.8s ease-in-out infinite}
+  @keyframes croneBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}97.5%{transform:scaleY(1)}}
+  .machine.thinking .eye-glow-crone{opacity:.9}
+  .eye-glow-crone{opacity:0;transition:opacity .3s}
+  .crone-jaw{transform-box:fill-box;transform-origin:50% 0%}
+  .machine.speaking .crone-jaw{animation:croneTalk .17s ease-in-out infinite alternate}
+  @keyframes croneTalk{from{transform:translateY(0)}to{transform:translateY(3px)}}
+  .machine.speaking .crone-head{animation-duration:1.1s}
+  .crone-shoulders{transform-origin:260px 300px;animation:croneBreath 3.8s ease-in-out infinite}
+  @keyframes croneBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  .candle-hand{transform-origin:172px 356px;animation:candleBob 3.2s ease-in-out infinite}
+  @keyframes candleBob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-2px)}}
+
+  /* control panel */
+  .panel{
+    position:relative;margin:14px 2px 0;background:var(--panel);color:var(--panel-ink);
+    border:5px solid var(--cabinet-edge);border-radius:18px;padding:16px 16px 18px;
+    box-shadow:inset 0 0 0 3px rgba(216,27,116,.18);
+  }
+  .panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .flavors{display:flex;gap:8px;flex-wrap:wrap}
+  .flavor{
+    font-family:inherit;font-weight:600;font-size:.95rem;cursor:pointer;
+    border:3px solid var(--cabinet-edge);border-radius:999px;padding:6px 14px;
+    background:#fff;color:#2b1650;box-shadow:0 3px 0 var(--cabinet-edge);
+    transition:transform .12s, background .12s;
+  }
+  .flavor:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cabinet-edge)}
+  .flavor[aria-pressed="true"]{background:var(--magenta);color:#fff}
+  .flavor:nth-child(2)[aria-pressed="true"]{background:var(--purple)}
+  .flavor:nth-child(3)[aria-pressed="true"]{background:var(--teal-pop)}
+  .sound-btn{
+    font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;
+    border:3px solid var(--cabinet-edge);border-radius:999px;padding:4px 12px;
+    background:#fff;color:#2b1650;box-shadow:0 3px 0 var(--cabinet-edge);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .sound-btn svg{width:16px;height:16px}
+  .sound-btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+  .toggles{display:flex;gap:8px;flex-wrap:wrap}
+  .voice-status{margin:10px 2px 0;font-weight:600;font-size:.92rem;line-height:1.35;color:var(--panel-ink);opacity:.9}
+  .voice-status:empty{display:none}
+  /* while Hazel speaks, the revealed crone figure glows a touch brighter */
+  .machine.speaking #formCrone{filter:brightness(1.08)}
+  label.ask-label{display:block;margin:14px 0 8px;font-weight:700;font-size:1.08rem}
+  .ask-row{display:flex;gap:10px}
+  .ask-row input{
+    flex:1;min-width:0;font-family:inherit;font-size:1.05rem;font-weight:500;
+    border:3px solid var(--cabinet-edge);border-radius:14px;padding:10px 14px;
+    background:#fff;color:#2b1650;outline:none;
+  }
+  .ask-row input:focus{box-shadow:0 0 0 4px rgba(88,168,60,.5)}
+  .ask-row input::placeholder{color:#8a76b8}
+  .ask-btn{
+    font-family:"Lilita One","Arial Black",sans-serif;font-size:1.15rem;letter-spacing:.03em;cursor:pointer;
+    border:3px solid var(--cabinet-edge);border-radius:14px;padding:10px 20px;
+    background:linear-gradient(180deg,#ff4d9d,var(--magenta));color:#fff;
+    box-shadow:0 5px 0 var(--cabinet-edge);transition:transform .1s, box-shadow .1s;white-space:nowrap;
+  }
+  .ask-btn:hover{filter:brightness(1.06)}
+  .ask-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cabinet-edge)}
+  .ask-btn:disabled{opacity:.65;cursor:wait}
+  .panel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .need-q{
+    font-family:inherit;font-weight:600;font-size:.92rem;cursor:pointer;background:none;border:none;
+    color:var(--magenta-deep);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;
+  }
+  @media (prefers-color-scheme: dark){.need-q{color:#ff8fbe}}
+  .clear-btn{
+    font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;
+    border:3px solid var(--cabinet-edge);border-radius:999px;padding:4px 12px;
+    background:#fff;color:var(--magenta-deep);box-shadow:0 3px 0 var(--cabinet-edge);
+    transition:transform .12s, opacity .12s;
+  }
+  .clear-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--cabinet-edge)}
+  .clear-btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .coin-slot{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .slot-plate{width:34px;height:44px;border:3px solid var(--cabinet-edge);border-radius:8px;background:#cfd8dc;position:relative}
+  .slot-plate::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:5px;height:20px;border-radius:3px;background:#1b0f3a}
+  .slot-plate::after{content:"25¢";position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:.6rem;font-weight:700;color:#37474f}
+  .shake{animation:shake .45s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+  /* coin that drops in */
+  .coin{
+    position:absolute;width:40px;height:40px;border-radius:50%;z-index:6;pointer-events:none;
+    background:radial-gradient(circle at 35% 32%,#fff3b0,#ffd94d 55%,#f2a541);
+    border:3px solid var(--cabinet-edge);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Lilita One","Arial Black",sans-serif;font-size:1rem;color:#8a5a00;
+    opacity:0;
+  }
+  .coin.drop{animation:coinDrop .65s cubic-bezier(.5,0,.8,.4) forwards}
+  @keyframes coinDrop{
+    0%{opacity:1;transform:translate(0,-70px) rotateY(0)}
+    55%{opacity:1;transform:translate(0,-8px) rotateY(540deg) scale(.92)}
+    100%{opacity:0;transform:translate(0,16px) rotateY(720deg) scale(.55)}
+  }
+
+  /* lever */
+  .lever{position:absolute;right:-30px;top:340px;width:26px;z-index:2;display:none}
+  @media (min-width:720px){.lever{display:block}}
+  .lever-track{width:12px;height:150px;margin:0 auto;background:var(--purple-deep);border:3px solid var(--cabinet-edge);border-radius:8px}
+  .lever-arm{position:absolute;left:50%;top:6px;width:8px;height:96px;margin-left:-4px;background:#cfd8dc;border:2px solid var(--cabinet-edge);border-radius:5px;
+    transform-origin:50% 100%;transition:transform .35s cubic-bezier(.34,1.4,.5,1)}
+  .lever-knob{position:absolute;left:50%;top:-16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff8fbe,var(--magenta) 65%);border:3px solid var(--cabinet-edge)}
+  .machine.thinking .lever-arm{transform:rotate(38deg)}
+
+  /* fortune slot + card */
+  .slot-mouth{
+    margin:16px 26px 0;height:26px;background:#150a30;border:5px solid var(--cabinet-edge);
+    border-radius:10px;position:relative;z-index:3;
+    box-shadow:inset 0 6px 10px rgba(0,0,0,.9);
+  }
+  .slot-mouth::after{content:"YOUR FORTUNE";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+    text-align:center;color:#8fd8e8;font-size:.68rem;font-weight:700;letter-spacing:.42em}
+  .cabinet-base{height:20px}
+  .feet{display:flex;justify-content:space-between;padding:0 46px}
+  .feet i{width:54px;height:18px;background:var(--purple-deep);border:4px solid var(--cabinet-edge);border-top:none;border-radius:0 0 10px 10px}
+
+  .card-zone{position:relative;max-width:520px;margin:-6px auto 0;min-height:120px;padding:0 6px}
+  .card-placeholder{
+    margin-top:22px;border:3px dashed rgba(127,105,190,.65);border-radius:16px;
+    padding:26px 18px;text-align:center;font-weight:600;color:var(--ink-soft);font-size:1rem;
+  }
+  .fortune-card{
+    position:relative;background:var(--card);color:var(--card-ink);
+    border:4px solid var(--cabinet-edge);border-radius:18px;
+    padding:26px 26px 20px;margin-top:14px;text-align:center;
+    box-shadow:0 18px 36px var(--shadow), inset 0 0 0 3px rgba(216,27,116,.16);
+    transform:translateY(-78%) scale(.82) rotate(-3deg);opacity:0;visibility:hidden;display:none;
+  }
+  .fortune-card::before,.fortune-card::after{
+    content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;
+    background:var(--sky-2);border:4px solid var(--cabinet-edge);transform:translateY(-50%);
+  }
+  .fortune-card::before{left:-17px}.fortune-card::after{right:-17px}
+  .fortune-card.pop{display:block;visibility:visible;animation:cardPop .85s cubic-bezier(.22,1.45,.36,1) forwards}
+  @keyframes cardPop{
+    0%{transform:translateY(-82%) scale(.8) rotate(-4deg);opacity:0}
+    35%{opacity:1}
+    60%{transform:translateY(4%) scale(1.03) rotate(1.6deg);opacity:1}
+    80%{transform:translateY(-1.5%) scale(.995) rotate(-.8deg)}
+    100%{transform:translateY(0) scale(1) rotate(-.6deg);opacity:1}
+  }
+  .fortune-card.retract{display:block;visibility:visible;animation:cardRetract .4s ease-in forwards}
+  @keyframes cardRetract{to{transform:translateY(-82%) scale(.8) rotate(3deg);opacity:0}}
+  .card-emblem{display:flex;justify-content:center;margin-bottom:4px}
+  .card-flavor{font-size:.72rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--magenta-deep)}
+  .card-question{margin:10px 6px 0;font-style:italic;font-weight:500;color:#5b4390;font-size:1rem}
+  .card-fortune{margin:12px 2px 0;font-size:clamp(1.35rem,5.4vw,1.7rem);font-weight:600;line-height:1.32}
+  .verdict{
+    display:none;margin:16px auto 0;width:fit-content;transform:rotate(-4deg);
+    border:3px solid var(--magenta-deep);color:var(--magenta-deep);border-radius:8px;
+    padding:4px 14px;font-family:"Lilita One","Arial Black",sans-serif;letter-spacing:.06em;font-size:1rem;
+    background:rgba(216,27,116,.08);
+  }
+  .verdict.show{display:block}
+  .card-foot{margin-top:18px;padding-top:14px;border-top:3px dashed rgba(91,42,134,.35);
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .lucky-label{font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#5b4390}
+  .lucky-ball{
+    width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--purple);color:#fff;font-weight:700;border:3px solid var(--cabinet-edge);font-size:.95rem;
+  }
+  .lucky-ball:nth-of-type(2){background:var(--magenta)}
+  .lucky-ball:nth-of-type(3){background:var(--teal-pop)}
+  .lucky-symbol{font-size:1.5rem;line-height:1}
+  .card-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .card-actions button{
+    font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;border-radius:12px;
+    border:3px solid var(--cabinet-edge);padding:9px 18px;box-shadow:0 4px 0 var(--cabinet-edge);
+    transition:transform .1s, box-shadow .1s;
+  }
+  .card-actions button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cabinet-edge)}
+  .again-btn{background:linear-gradient(180deg,#ff4d9d,var(--magenta));color:#fff}
+  .copy-btn{background:#fff;color:#2b1650}
+
+  .burst{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible}
+  .burst i{position:absolute;left:50%;top:26px;font-style:normal;animation:burstFly 1s ease-out forwards}
+  @keyframes burstFly{
+    0%{transform:translate(0,0) rotate(0) scale(.6);opacity:1}
+    100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.15);opacity:0}
+  }
+
+  .history{max-width:520px;margin:30px auto 0;display:none}
+  .history.show{display:block}
+  .history h2{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:1.15rem;margin:0 0 10px;text-align:center;color:var(--ink)}
+  .history ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .history li{
+    background:var(--panel);color:var(--panel-ink);border:3px solid var(--cabinet-edge);border-radius:12px;
+    padding:10px 14px;font-weight:500;font-size:.95rem;box-shadow:0 4px 0 rgba(27,15,58,.35);
+  }
+  .history li b{display:block;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--magenta-deep);margin-bottom:2px}
+  @media (prefers-color-scheme: dark){.history li b{color:#ff8fbe}}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:560px){
+    .cabinet{padding:10px 24px 0;border-radius:150px 150px 22px 22px}
+    .bulbs-side{top:130px;bottom:110px}
+    .ask-row{flex-direction:column}
+    .ask-btn{width:100%}
+    .speech{font-size:.85rem;max-width:55%;top:66px;right:14px}
+    .panel-top{flex-direction:column;align-items:stretch}
+    .flavors{flex-wrap:nowrap}
+    .flavor{flex:1;padding:6px 6px;font-size:.92rem}
+    .toggles{align-self:flex-end}
+    .fortune-card{padding:22px 18px 18px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<main>
+  <div class="intro">
+    <h1>Ask Hazel the Witch</h1>
+    <p>Type your question, drop your coin — beautiful Hazel stirs her cauldron, the smoke rolls in… and the witch underneath the glamour speaks your fortune aloud.</p>
+  </div>
+
+  <div class="machine" id="machine">
+    <div class="lever" aria-hidden="true">
+      <div class="lever-track"></div>
+      <div class="lever-arm"><div class="lever-knob"></div></div>
+    </div>
+
+    <div class="cabinet">
+      <div class="bulbs-side left" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+      <div class="bulbs-side right" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <div class="sign" aria-hidden="true">
+        <div class="bulbs-top">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <div class="sign-name"><span>H</span><span>A</span><span>Z</span><span>E</span><span>L</span></div>
+        <div class="sign-sub">The Witch · Fortunes · Brewed Answers</div>
+      </div>
+
+      <div class="booth">
+        <div class="speech" id="speech" aria-hidden="true">Ask, dearie, ask…</div>
+        <svg viewBox="0 0 520 470" role="img" aria-label="Hazel the Witch's booth. She begins as a beautiful retro witch in a wide black hat and elegant dress, but when her cauldron smoke billows up and clears, it reveals the same little figure transformed into a scary old witch with green skin, warts, wild black Medusa snake hair and a long hooked nose, a lit candle in one hand and a bent cane in the other, standing over her own cauldron.">
+          <defs>
+            <radialGradient id="boothGrad" cx="50%" cy="26%" r="85%">
+              <stop offset="0%" stop-color="#472383"/>
+              <stop offset="55%" stop-color="#2a1258"/>
+              <stop offset="100%" stop-color="#180a33"/>
+            </radialGradient>
+            <radialGradient id="brewGrad" cx="42%" cy="34%" r="80%">
+              <stop offset="0%" stop-color="#dcffb2"/>
+              <stop offset="45%" stop-color="#7ed957"/>
+              <stop offset="100%" stop-color="#3e8f2f"/>
+            </radialGradient>
+            <radialGradient id="brewHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#b6ff8a" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#b6ff8a" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="skinGrad" cx="50%" cy="36%" r="75%">
+              <stop offset="0%" stop-color="#fff3e2"/>
+              <stop offset="68%" stop-color="#ffd9b8"/>
+              <stop offset="100%" stop-color="#f2b98f"/>
+            </radialGradient>
+            <radialGradient id="croneSkin" cx="50%" cy="34%" r="78%">
+              <stop offset="0%" stop-color="#c9ec9c"/>
+              <stop offset="62%" stop-color="#9ccb6b"/>
+              <stop offset="100%" stop-color="#7cae4f"/>
+            </radialGradient>
+            <radialGradient id="smokeGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f2fbef" stop-opacity=".97"/>
+              <stop offset="55%" stop-color="#cfdcc4" stop-opacity=".88"/>
+              <stop offset="100%" stop-color="#b9c8ae" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd97a" stop-opacity=".85"/>
+              <stop offset="100%" stop-color="#ffd97a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="curtainGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#33154f"/><stop offset=".5" stop-color="#5b2a86"/><stop offset="1" stop-color="#33154f"/>
+            </linearGradient>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4c4364"/><stop offset=".55" stop-color="#261e38"/><stop offset="1" stop-color="#161021"/>
+            </linearGradient>
+            <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#36445f"/><stop offset=".55" stop-color="#1b253c"/><stop offset="1" stop-color="#0f1626"/>
+            </linearGradient>
+            <linearGradient id="hatGradCrone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#413550"/><stop offset=".6" stop-color="#251b31"/><stop offset="1" stop-color="#150e20"/>
+            </linearGradient>
+            <linearGradient id="dressGradB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2d3c58"/><stop offset=".6" stop-color="#141e31"/><stop offset="1" stop-color="#0c1320"/>
+            </linearGradient>
+            <linearGradient id="cloakGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#322a42"/><stop offset=".6" stop-color="#1d1529"/><stop offset="1" stop-color="#120b1c"/>
+            </linearGradient>
+            <linearGradient id="cauldronGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4d445e"/><stop offset=".55" stop-color="#2c2539"/><stop offset="1" stop-color="#1b1626"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f2b63c"/><stop offset="1" stop-color="#c07f1d"/>
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#f07f1e"/><stop offset=".55" stop-color="#ffb63c"/><stop offset="1" stop-color="#fff3b0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- backdrop -->
+          <rect x="0" y="0" width="520" height="470" fill="url(#boothGrad)"/>
+          <g fill="#ffe9a8">
+            <path class="twinkle-star" d="M70 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+            <path class="twinkle-star" d="M440 46 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+            <path class="twinkle-star" d="M392 130 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+            <path class="twinkle-star" d="M118 140 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+            <circle cx="160" cy="52" r="3.5"/><circle cx="352" cy="70" r="3"/><circle cx="66" cy="210" r="3"/>
+            <circle cx="458" cy="216" r="3.5"/><circle cx="210" cy="34" r="2.6"/><circle cx="312" cy="30" r="2.6"/>
+          </g>
+          <path d="M452 92 a30 30 0 1 0 18 52 a24 24 0 1 1 -18 -52z" fill="#ffe9a8" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- curtains -->
+          <path d="M0 0 H96 C70 90 88 170 62 250 C44 306 58 390 40 470 H0 Z" fill="url(#curtainGrad)" stroke="#1b0f3a" stroke-width="5"/>
+          <path d="M520 0 H424 C450 90 432 170 458 250 C476 306 462 390 480 470 H520 Z" fill="url(#curtainGrad)" stroke="#1b0f3a" stroke-width="5"/>
+          <path d="M38 10 C26 110 44 200 28 300" fill="none" stroke="#241040" stroke-width="7" stroke-linecap="round"/>
+          <path d="M482 10 C494 110 476 200 492 300" fill="none" stroke="#241040" stroke-width="7" stroke-linecap="round"/>
+          <path d="M0 0 H520 L520 26 C420 52 340 18 260 40 C180 18 100 52 0 26 Z" fill="#2e5e35" stroke="#1b0f3a" stroke-width="5"/>
+          <g fill="#ffd94d" stroke="#1b0f3a" stroke-width="3">
+            <circle cx="60" cy="34" r="7"/><circle cx="140" cy="40" r="7"/><circle cx="220" cy="42" r="7"/>
+            <circle cx="300" cy="42" r="7"/><circle cx="380" cy="40" r="7"/><circle cx="460" cy="34" r="7"/>
+          </g>
+
+          <!-- broom leaning at the side (set dressing, both forms) -->
+          <g stroke-linecap="round" fill="none">
+            <path d="M98 296 L76 444" stroke="#1b0f3a" stroke-width="15"/>
+            <path d="M98 296 L76 444" stroke="#c98d4e" stroke-width="9"/>
+            <path d="M76 442 L50 470 M76 442 L74 470 M76 442 L100 470" stroke="#e8b64c" stroke-width="9"/>
+            <path d="M62 428 L90 432" stroke="#5b2a86" stroke-width="8"/>
+          </g>
+
+          <!-- ============ FORM 1 : BEAUTIFUL HAZEL ============ -->
+          <g id="formBeauty">
+            <!-- elegant black dress -->
+            <path d="M206 300 C190 340 178 400 172 470 L348 470 C342 400 330 340 314 300 C296 314 224 314 206 300 Z" fill="url(#dressGradB)" stroke="#1b0f3a" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M232 306 L260 344 L288 306 L276 298 L260 322 L244 298 Z" fill="#0e1624" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="260" cy="338" rx="10" ry="12" fill="url(#goldGrad)" stroke="#1b0f3a" stroke-width="3"/>
+            <ellipse cx="260" cy="338" rx="4.5" ry="6" fill="#7b3fa0"/>
+            <!-- graceful arms to the cauldron rim -->
+            <path d="M212 314 C196 330 186 342 179 354" fill="none" stroke="#1b0f3a" stroke-width="30" stroke-linecap="round"/>
+            <path d="M212 314 C196 330 186 342 179 354" fill="none" stroke="#22304a" stroke-width="22" stroke-linecap="round"/>
+            <path d="M308 314 C324 330 334 342 341 354" fill="none" stroke="#1b0f3a" stroke-width="30" stroke-linecap="round"/>
+            <path d="M308 314 C324 330 334 342 341 354" fill="none" stroke="#22304a" stroke-width="22" stroke-linecap="round"/>
+
+            <g class="hazel-head">
+              <!-- glossy dark hair, back -->
+              <ellipse cx="260" cy="216" rx="94" ry="106" fill="url(#hairGrad)"/>
+              <path d="M196 148 C214 122 306 122 324 148" fill="none" stroke="#7d6fa3" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+              <!-- side curl buns -->
+              <circle cx="170" cy="242" r="27" fill="url(#hairGrad)" stroke="#1b0f3a" stroke-width="4"/>
+              <circle cx="350" cy="242" r="27" fill="url(#hairGrad)" stroke="#1b0f3a" stroke-width="4"/>
+              <path d="M158 232 a13 13 0 1 1 13 13 a8 8 0 1 0 -8 -8" fill="none" stroke="#8d7fb5" stroke-width="4" stroke-linecap="round"/>
+              <path d="M338 232 a13 13 0 1 1 13 13 a8 8 0 1 0 -8 -8" fill="none" stroke="#8d7fb5" stroke-width="4" stroke-linecap="round"/>
+              <!-- neck + ears + earrings -->
+              <path d="M244 276 h32 v28 c0 12 -32 12 -32 0 Z" fill="#f2b98f"/>
+              <circle cx="192" cy="216" r="12" fill="url(#skinGrad)" stroke="#1b0f3a" stroke-width="4"/>
+              <circle cx="328" cy="216" r="12" fill="url(#skinGrad)" stroke="#1b0f3a" stroke-width="4"/>
+              <circle cx="190" cy="238" r="6" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+              <circle cx="330" cy="238" r="6" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+              <!-- face -->
+              <ellipse cx="260" cy="206" rx="71" ry="83" fill="url(#skinGrad)" stroke="#1b0f3a" stroke-width="5"/>
+              <circle cx="207" cy="246" r="14" fill="#ff9d9d" opacity=".5"/>
+              <circle cx="313" cy="246" r="14" fill="#ff9d9d" opacity=".5"/>
+              <!-- fringe with centre swirl -->
+              <path d="M191 196 C188 138 222 112 260 112 C298 112 332 138 329 196 C322 162 306 146 288 148 C296 136 290 122 274 120 C258 118 252 132 260 142 C244 138 236 148 238 160 C222 154 202 168 191 196 Z" fill="url(#hairGrad)" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+              <!-- arched brows -->
+              <path d="M204 168 Q228 154 254 165" fill="none" stroke="#2c2333" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M266 165 Q292 154 316 168" fill="none" stroke="#2c2333" stroke-width="6.5" stroke-linecap="round"/>
+              <!-- glamorous almond eyes -->
+              <path d="M205 206 C214 190 240 188 251 204 C242 216 216 218 205 206 Z" fill="#fff" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M269 204 C280 188 306 190 315 206 C304 218 278 216 269 204 Z" fill="#fff" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+              <g id="pupils">
+                <circle cx="228" cy="203" r="10.5" fill="#4a6b35"/>
+                <circle cx="292" cy="203" r="10.5" fill="#4a6b35"/>
+                <circle cx="228" cy="203" r="5.2" fill="#191221"/>
+                <circle cx="292" cy="203" r="5.2" fill="#191221"/>
+                <circle cx="231.5" cy="199" r="3" fill="#fff"/>
+                <circle cx="295.5" cy="199" r="3" fill="#fff"/>
+              </g>
+              <path d="M254 201 C244 186 216 185 205 199" fill="none" stroke="#1c1626" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M266 201 C276 186 304 185 315 199" fill="none" stroke="#1c1626" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M205 199 L194 190 M315 199 L326 190" fill="none" stroke="#1c1626" stroke-width="5" stroke-linecap="round"/>
+              <!-- small elegant nose: just a soft nostril curve -->
+              <path d="M253 239 Q260 245 267 239" fill="none" stroke="#d89a6c" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M260 222 C258 230 256 234 255 237" fill="none" stroke="#eec39e" stroke-width="3" stroke-linecap="round"/>
+              <!-- red bow lips -->
+              <path d="M236 262 C246 250 258 253 260 258 C262 253 274 250 284 262 C275 277 245 277 236 262 Z" fill="#c22347" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M238 262 C250 266 270 266 282 262" fill="none" stroke="#7e1430" stroke-width="3" stroke-linecap="round"/>
+              <!-- wide elegant hat -->
+              <path d="M188 108 C202 42 234 8 266 12 C290 15 300 38 296 62 C312 44 336 38 352 48 C332 60 318 84 312 106 C274 94 224 94 188 108 Z" fill="url(#hatGrad)" stroke="#1b0f3a" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M206 66 C236 56 282 56 306 68 L309 84 C280 71 234 71 203 82 Z" fill="url(#goldGrad)" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+              <ellipse cx="259" cy="112" rx="152" ry="27" fill="url(#hatGrad)" stroke="#1b0f3a" stroke-width="5" transform="rotate(-2 259 112)"/>
+              <ellipse cx="259" cy="106" rx="118" ry="17" fill="#46536e" opacity=".5" transform="rotate(-2 259 106)"/>
+              <path d="M344 44 l2.2 5.2 5.2 2.2 -5.2 2.2 -2.2 5.2 -2.2 -5.2 -5.2 -2.2 5.2 -2.2z" fill="url(#goldGrad)" stroke="#1b0f3a" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <!-- slim hands resting on the rim, red nails -->
+            <ellipse cx="172" cy="356" rx="16" ry="11" fill="url(#skinGrad)" stroke="#1b0f3a" stroke-width="4" transform="rotate(16 172 356)"/>
+            <ellipse cx="348" cy="356" rx="16" ry="11" fill="url(#skinGrad)" stroke="#1b0f3a" stroke-width="4" transform="rotate(-16 348 356)"/>
+            <g fill="#c22347"><circle cx="162" cy="350" r="2.6"/><circle cx="172" cy="347" r="2.6"/><circle cx="358" cy="350" r="2.6"/><circle cx="348" cy="347" r="2.6"/></g>
+          </g>
+
+          <!-- ============ FORM 2 : THE CRONE — same clean figure as beautiful Hazel, redrawn scary ============
+               Built on the pretty witch's exact proportions: same face oval (260,206 rx71 ry83),
+               same hair mass, same dress silhouette, same arms, same hat geometry, same cauldron.
+               Only the surface changes: green skin, warts, crazy black Medusa snake hair, angry brows, long nose, grin. -->
+          <g id="formCrone">
+            <!-- dress: identical silhouette to beautiful Hazel, in a dark tattered cloak -->
+            <g class="crone-shoulders">
+              <path d="M206 300 C190 340 178 400 172 470 L348 470 C342 400 330 340 314 300 C296 314 224 314 206 300 Z" fill="url(#cloakGrad)" stroke="#1b0f3a" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M232 306 L260 344 L288 306 L276 298 L260 322 L244 298 Z" fill="#0d0817" stroke="#7cae4f" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="260" cy="338" r="9" fill="#3a2c50" stroke="#1b0f3a" stroke-width="3"/>
+              <!-- two simple torn notches at the hem, nothing more -->
+              <path d="M196 470 l8 -14 8 14 M304 470 l8 -14 8 14" fill="none" stroke="#1b0f3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- arms: identical paths to beautiful Hazel -->
+            <path d="M212 314 C196 330 186 342 179 354" fill="none" stroke="#1b0f3a" stroke-width="30" stroke-linecap="round"/>
+            <path d="M212 314 C196 330 186 342 179 354" fill="none" stroke="#2a2138" stroke-width="22" stroke-linecap="round"/>
+            <path d="M308 314 C324 330 334 342 341 354" fill="none" stroke="#1b0f3a" stroke-width="30" stroke-linecap="round"/>
+            <path d="M308 314 C324 330 334 342 341 354" fill="none" stroke="#2a2138" stroke-width="22" stroke-linecap="round"/>
+
+            <!-- cane: one clean bent cane through her right hand, tip on the floor -->
+            <g stroke-linecap="round" fill="none">
+              <path d="M348 340 C336 318 350 298 368 302 C382 305 384 322 372 328" stroke="#1b0f3a" stroke-width="17"/>
+              <path d="M348 340 C336 318 350 298 368 302 C382 305 384 322 372 328" stroke="#7a5228" stroke-width="10"/>
+              <path d="M348 340 L380 466" stroke="#1b0f3a" stroke-width="17"/>
+              <path d="M348 340 L380 466" stroke="#7a5228" stroke-width="10"/>
+            </g>
+
+            <!-- ============ HEAD — same oval, same features layout as beautiful Hazel ============ -->
+            <g class="crone-head">
+              <!-- Medusa hair, back mass: same ellipse as beautiful Hazel, in black -->
+              <ellipse cx="260" cy="216" rx="94" ry="106" fill="url(#hairGrad)"/>
+              <ellipse cx="260" cy="216" rx="94" ry="106" fill="none" stroke="#1b0f3a" stroke-width="5"/>
+              <!-- Medusa strands: thick black snake-like tendrils writhing out at both sides
+                   where beautiful Hazel wears her neat curl buns. Each strand is drawn twice —
+                   a near-black outline pass, then a dark core — so it reads as one clean snake. -->
+              <g fill="none" stroke-linecap="round">
+                <path d="M176 150 C140 140 128 168 146 184 C158 195 150 210 134 208" stroke="#120b1c" stroke-width="17"/>
+                <path d="M176 150 C140 140 128 168 146 184 C158 195 150 210 134 208" stroke="#33294d" stroke-width="10"/>
+                <path d="M168 210 C136 206 124 232 140 246" stroke="#120b1c" stroke-width="17"/>
+                <path d="M168 210 C136 206 124 232 140 246" stroke="#33294d" stroke-width="10"/>
+                <path d="M172 262 C146 272 142 292 156 302" stroke="#120b1c" stroke-width="17"/>
+                <path d="M172 262 C146 272 142 292 156 302" stroke="#33294d" stroke-width="10"/>
+                <path d="M344 150 C380 140 392 168 374 184 C362 195 370 210 386 208" stroke="#120b1c" stroke-width="17"/>
+                <path d="M344 150 C380 140 392 168 374 184 C362 195 370 210 386 208" stroke="#33294d" stroke-width="10"/>
+                <path d="M352 210 C384 206 396 232 380 246" stroke="#120b1c" stroke-width="17"/>
+                <path d="M352 210 C384 206 396 232 380 246" stroke="#33294d" stroke-width="10"/>
+                <path d="M348 262 C374 272 378 292 364 302" stroke="#120b1c" stroke-width="17"/>
+                <path d="M348 262 C374 272 378 292 364 302" stroke="#33294d" stroke-width="10"/>
+              </g>
+              <!-- snake heads on four strand tips: black heads, gold eyes, little forked tongues -->
+              <g stroke-linejoin="round">
+                <path d="M119 212 L107 214 M107 214 L102 209 M107 214 L102 219" fill="none" stroke="#d81b74" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="128" cy="210" rx="10" ry="7.5" fill="#241a33" stroke="#1b0f3a" stroke-width="3" transform="rotate(-20 128 210)"/>
+                <circle cx="124" cy="206" r="1.9" fill="#ffd94d"/>
+                <path d="M125 254 L114 258 M114 258 L109 253 M114 258 L110 263" fill="none" stroke="#d81b74" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="134" cy="250" rx="10" ry="7.5" fill="#241a33" stroke="#1b0f3a" stroke-width="3" transform="rotate(-30 134 250)"/>
+                <circle cx="130" cy="246" r="1.9" fill="#ffd94d"/>
+                <path d="M401 212 L413 214 M413 214 L418 209 M413 214 L418 219" fill="none" stroke="#d81b74" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="392" cy="210" rx="10" ry="7.5" fill="#241a33" stroke="#1b0f3a" stroke-width="3" transform="rotate(20 392 210)"/>
+                <circle cx="396" cy="206" r="1.9" fill="#ffd94d"/>
+                <path d="M395 254 L406 258 M406 258 L411 253 M406 258 L410 263" fill="none" stroke="#d81b74" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="386" cy="250" rx="10" ry="7.5" fill="#241a33" stroke="#1b0f3a" stroke-width="3" transform="rotate(30 386 250)"/>
+                <circle cx="390" cy="246" r="1.9" fill="#ffd94d"/>
+              </g>
+              <!-- two long flyaway snakes framing her face -->
+              <g fill="none" stroke-linecap="round">
+                <path d="M184 160 C160 172 152 196 162 218" stroke="#120b1c" stroke-width="13"/>
+                <path d="M184 160 C160 172 152 196 162 218" stroke="#33294d" stroke-width="7"/>
+                <path d="M336 160 C360 172 368 196 358 218" stroke="#120b1c" stroke-width="13"/>
+                <path d="M336 160 C360 172 368 196 358 218" stroke="#33294d" stroke-width="7"/>
+              </g>
+              <!-- neck + ears: same as beautiful Hazel, green -->
+              <path d="M244 276 h32 v28 c0 12 -32 12 -32 0 Z" fill="#8fbf62"/>
+              <circle cx="192" cy="216" r="12" fill="url(#croneSkin)" stroke="#1b0f3a" stroke-width="4"/>
+              <circle cx="328" cy="216" r="12" fill="url(#croneSkin)" stroke="#1b0f3a" stroke-width="4"/>
+              <!-- face: the very same oval as beautiful Hazel -->
+              <ellipse cx="260" cy="206" rx="71" ry="83" fill="url(#croneSkin)" stroke="#1b0f3a" stroke-width="5"/>
+              <!-- jagged fringe: beautiful Hazel's fringe shape in black, cut into clean spikes -->
+              <path d="M191 196 C188 138 222 112 260 112 C298 112 332 138 329 196 L312 168 L296 186 L282 158 L266 182 L254 158 L240 186 L224 160 L208 184 Z" fill="url(#hairGrad)" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+              <!-- angry brows: same brow positions, angled down toward the nose -->
+              <path d="M204 162 Q230 156 254 172" fill="none" stroke="#3d3a33" stroke-width="7" stroke-linecap="round"/>
+              <path d="M266 172 Q290 156 316 162" fill="none" stroke="#3d3a33" stroke-width="7" stroke-linecap="round"/>
+              <!-- eyes: same almond shapes and pupil spots as beautiful Hazel, amber and glaring -->
+              <circle class="eye-glow-crone" cx="228" cy="203" r="22" fill="#e8ff8a"/>
+              <circle class="eye-glow-crone" cx="292" cy="203" r="22" fill="#e8ff8a"/>
+              <g class="crone-eyes">
+                <path d="M205 206 C214 190 240 188 251 204 C242 216 216 218 205 206 Z" fill="#fffbe8" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M269 204 C280 188 306 190 315 206 C304 218 278 216 269 204 Z" fill="#fffbe8" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+                <g id="pupilsCrone">
+                  <circle cx="228" cy="203" r="10.5" fill="#d99a06"/>
+                  <circle cx="292" cy="203" r="10.5" fill="#d99a06"/>
+                  <circle cx="228" cy="203" r="5.2" fill="#191221"/>
+                  <circle cx="292" cy="203" r="5.2" fill="#191221"/>
+                  <circle cx="231.5" cy="199" r="3" fill="#fff"/>
+                  <circle cx="295.5" cy="199" r="3" fill="#fff"/>
+                </g>
+                <path d="M205 200 C216 187 242 186 251 198" fill="none" stroke="#1c1626" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M269 198 C278 186 304 187 315 200" fill="none" stroke="#1c1626" stroke-width="5.5" stroke-linecap="round"/>
+              </g>
+              <!-- grin: ONE clean unit in the pretty lips' spot — a single dark cavity,
+                   one unbroken upper tooth band with dividers and one snaggle fang,
+                   and a lower jaw band (tongue + lower teeth) that slides down inside
+                   the grin when she speaks. No separate chin flap. -->
+              <path d="M231 255 C243 273 277 273 289 255 C287 288 233 288 231 255 Z" fill="#33131a"/>
+              <g class="crone-jaw">
+                <ellipse cx="260" cy="283" rx="15" ry="5.5" fill="#8e2f3f"/>
+                <path d="M242 278 C253 283 267 283 278 278 L277 285 C266 288 254 288 243 285 Z" fill="#fdf6d8" stroke="#1b0f3a" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M260 282 L260 287" stroke="#1b0f3a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M233 257 C245 271 275 271 287 257 L285 268 C274 278 246 278 235 268 Z" fill="#fdf6d8" stroke="#1b0f3a" stroke-width="2" stroke-linejoin="round"/>
+              <g stroke="#1b0f3a" stroke-width="2" stroke-linecap="round">
+                <path d="M247 264 L246 272"/>
+                <path d="M260 266 L260 274"/>
+                <path d="M273 264 L274 272"/>
+              </g>
+              <path d="M265 273 L275 273 L270 283 Z" fill="#fdf6d8" stroke="#1b0f3a" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M231 255 C243 273 277 273 289 255 C287 288 233 288 231 255 Z" fill="none" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+              <!-- long hooked nose: one clean shape, drawn over the grin corner the way a crone's nose hangs -->
+              <path d="M253 208 C251 232 244 252 234 264 C229 270 234 277 245 275 C257 273 267 266 271 258 C263 240 259 224 259 208 Z" fill="#aed581" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="241" cy="250" r="5.5" fill="#7cae4f" stroke="#476b27" stroke-width="2.5"/>
+              <!-- warts: cheek and right cheek, kept clear of the mouth corners -->
+              <circle cx="210" cy="238" r="5" fill="#7cae4f" stroke="#476b27" stroke-width="2.5"/>
+              <circle cx="297" cy="243" r="4" fill="#7cae4f" stroke="#476b27" stroke-width="2.5"/>
+              <!-- hat: identical geometry to beautiful Hazel's hat, battered colours + one patch -->
+              <path d="M188 108 C202 42 234 8 266 12 C290 15 300 38 296 62 C312 44 336 38 352 48 C332 60 318 84 312 106 C274 94 224 94 188 108 Z" fill="url(#hatGradCrone)" stroke="#1b0f3a" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M238 62 l24 -5 5 22 -24 5 Z" fill="#4c3a63" stroke="#1b0f3a" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M206 66 C236 56 282 56 306 68 L309 84 C280 71 234 71 203 82 Z" fill="#5b2a86" stroke="#1b0f3a" stroke-width="3.5" stroke-linejoin="round"/>
+              <ellipse cx="259" cy="112" rx="152" ry="27" fill="url(#hatGradCrone)" stroke="#1b0f3a" stroke-width="5" transform="rotate(-2 259 112)"/>
+              <path d="M392 96 l10 12 -12 6 Z" fill="#2a1258" stroke="#1b0f3a" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+
+            <!-- right hand gripping the cane: same hand spot as beautiful Hazel, green with simple claws -->
+            <ellipse cx="348" cy="356" rx="16" ry="11" fill="url(#croneSkin)" stroke="#1b0f3a" stroke-width="4" transform="rotate(-16 348 356)"/>
+            <g fill="#f2e6a2" stroke="#1b0f3a" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M360 350 l9 2 -7 5 Z"/><path d="M362 358 l9 4 -9 2 Z"/>
+            </g>
+
+            <!-- candle in her left hand: holder sits exactly in the left hand spot -->
+            <g class="candle-hand">
+              <ellipse cx="172" cy="272" rx="58" ry="50" fill="url(#candleGlow)"/>
+              <path d="M160 284 h24 v56 c0 6 -24 6 -24 0 Z" fill="#fdf6e0" stroke="#1b0f3a" stroke-width="3.5"/>
+              <path d="M160 288 C165 296 163 304 167 310 C171 302 169 294 174 288 C178 296 177 304 181 312 L184 288 Z" fill="#fdf6e0"/>
+              <path d="M172 268 v12" stroke="#3a2c1c" stroke-width="3.5" stroke-linecap="round"/>
+              <path class="flame" d="M172 238 C182 252 184 264 172 276 C160 264 162 252 172 238 Z" fill="url(#flameGrad)" stroke="#c2570f" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="172" cy="262" rx="3.6" ry="6" fill="#fff8d0"/>
+              <path d="M146 342 C146 334 198 334 198 342 C198 350 186 354 172 354 C158 354 146 350 146 342 Z" fill="url(#goldGrad)" stroke="#1b0f3a" stroke-width="3.5"/>
+              <ellipse cx="172" cy="356" rx="16" ry="11" fill="url(#croneSkin)" stroke="#1b0f3a" stroke-width="4" transform="rotate(16 172 356)"/>
+              <g fill="#f2e6a2" stroke="#1b0f3a" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M160 350 l-9 2 7 5 Z"/><path d="M158 358 l-9 4 9 2 Z"/>
+              </g>
+            </g>
+
+            <!-- her cauldron: identical geometry to the shared one, plain brew, no clutter -->
+            <g>
+              <g fill="none" stroke="#dfffc9" stroke-width="6" stroke-linecap="round">
+                <path class="steam" d="M192 326 C182 310 202 300 192 284"/>
+                <path class="steam" d="M328 326 C318 310 338 300 328 284"/>
+              </g>
+              <ellipse cx="260" cy="394" rx="122" ry="98" fill="url(#brewHalo)"/>
+              <path d="M196 444 h32 l-5 26 h-32 Z" fill="#26202e" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M292 444 h32 l5 26 h-32 Z" fill="#26202e" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M168 356 C148 410 188 464 260 464 C332 464 372 410 352 356 C312 374 208 374 168 356 Z" fill="url(#cauldronGrad)" stroke="#1b0f3a" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M196 396 C200 424 218 442 240 450" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".14"/>
+              <ellipse cx="260" cy="354" rx="99" ry="21" fill="#3d3549" stroke="#1b0f3a" stroke-width="5"/>
+              <ellipse cx="260" cy="352" rx="83" ry="15" fill="url(#brewGrad)"/>
+              <g fill="#c9ff9e" stroke="#2f7a24" stroke-width="2">
+                <circle class="bubble" cx="230" cy="349" r="6"/>
+                <circle class="bubble" cx="264" cy="345" r="8"/>
+                <circle class="bubble" cx="294" cy="350" r="5"/>
+                <circle class="bubble" cx="246" cy="356" r="4"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- steam + cauldron shared with the beautiful form; veils away on reveal -->
+          <g id="sharedCauldron">
+          <!-- steam curls (idle wisps) -->
+          <g fill="none" stroke="#e6ffd8" stroke-width="6" stroke-linecap="round">
+            <path class="steam" d="M192 326 C182 310 202 300 192 284"/>
+            <path class="steam" d="M328 326 C318 310 338 300 328 284"/>
+          </g>
+
+          <!-- cauldron (shared, in front of both forms) -->
+          <ellipse id="brewGlow" cx="260" cy="394" rx="122" ry="98" fill="url(#brewHalo)"/>
+          <path d="M196 444 h32 l-5 26 h-32 Z" fill="#26202e" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M292 444 h32 l5 26 h-32 Z" fill="#26202e" stroke="#1b0f3a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M168 356 C148 410 188 464 260 464 C332 464 372 410 352 356 C312 374 208 374 168 356 Z" fill="url(#cauldronGrad)" stroke="#1b0f3a" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M196 396 C200 424 218 442 240 450" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".14"/>
+          <ellipse cx="260" cy="354" rx="99" ry="21" fill="#3d3549" stroke="#1b0f3a" stroke-width="5"/>
+          <ellipse cx="260" cy="352" rx="83" ry="15" fill="url(#brewGrad)"/>
+          <g id="brewSwirl" fill="none" stroke-linecap="round">
+            <path d="M216 352 C224 341 296 341 304 352" stroke="#eaffd0" stroke-width="5" opacity=".85"/>
+            <path d="M216 352 C224 363 296 363 304 352" stroke="#b8f59d" stroke-width="4" opacity=".7"/>
+          </g>
+          <g fill="#c9ff9e" stroke="#2f7a24" stroke-width="2">
+            <circle class="bubble" cx="226" cy="349" r="6"/>
+            <circle class="bubble" cx="262" cy="345" r="8"/>
+            <circle class="bubble" cx="297" cy="350" r="5"/>
+            <circle class="bubble" cx="244" cy="356" r="4"/>
+            <circle class="bubble" cx="282" cy="357" r="4"/>
+          </g>
+          <circle class="bubble" cx="212" cy="324" r="10" fill="#d9ffb8" opacity=".75"/>
+          <circle class="bubble" cx="312" cy="330" r="7" fill="#d9ffb8" opacity=".7"/>
+          <!-- wooden spoon resting in the brew -->
+          <path d="M304 352 L336 272" fill="none" stroke="#1b0f3a" stroke-width="16" stroke-linecap="round"/>
+          <path d="M304 352 L336 272" fill="none" stroke="#c98d4e" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="341" cy="260" rx="12" ry="17" fill="#c98d4e" stroke="#1b0f3a" stroke-width="4" transform="rotate(22 341 260)"/>
+
+          </g>
+
+          <!-- her little black cat -->
+          <g>
+            <path d="M452 452 C470 448 476 432 468 420" fill="none" stroke="#241f2e" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="428" cy="444" rx="27" ry="24" fill="#241f2e"/>
+            <circle cx="428" cy="410" r="21" fill="#241f2e"/>
+            <path d="M412 398 L408 378 L426 390 Z" fill="#241f2e" stroke="#1b0f3a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M444 398 L448 378 L430 390 Z" fill="#241f2e" stroke="#1b0f3a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M416 396 L414 386 L422 392 Z" fill="#ff9eb5"/>
+            <path d="M440 396 L442 386 L434 392 Z" fill="#ff9eb5"/>
+            <circle cx="421" cy="408" r="2.8" fill="#9be15d"/>
+            <circle cx="435" cy="408" r="2.8" fill="#9be15d"/>
+            <path d="M425 416 q3 2 6 0" fill="none" stroke="#9be15d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M408 428 h40" stroke="#c22347" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="428" cy="433" r="4.5" fill="url(#goldGrad)" stroke="#1b0f3a" stroke-width="2"/>
+          </g>
+
+          <!-- ============ TRANSFORMATION SMOKE ============ -->
+          <g id="smokeLayer" aria-hidden="true">
+            <ellipse class="smoke-puff" cx="260" cy="300" rx="98" ry="58" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="198" cy="238" rx="82" ry="56" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="322" cy="238" rx="82" ry="56" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="260" cy="178" rx="86" ry="54" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="168" cy="302" rx="60" ry="44" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="352" cy="302" rx="60" ry="44" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="228" cy="118" rx="62" ry="40" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="296" cy="128" rx="56" ry="38" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="260" cy="248" rx="112" ry="70" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="148" cy="198" rx="46" ry="36" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="372" cy="198" rx="46" ry="36" fill="url(#smokeGrad)"/>
+            <ellipse class="smoke-puff" cx="260" cy="342" rx="102" ry="44" fill="url(#smokeGrad)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- controls -->
+      <form class="panel" id="askForm" novalidate>
+        <div class="panel-top">
+          <div class="flavors" role="group" aria-label="Fortune flavor">
+            <button type="button" class="flavor" data-flavor="mystical" aria-pressed="true">Witchy</button>
+            <button type="button" class="flavor" data-flavor="sassy" aria-pressed="false">Ornery</button>
+            <button type="button" class="flavor" data-flavor="sweet" aria-pressed="false">Sweet</button>
+          </div>
+          <div class="toggles">
+            <button type="button" class="sound-btn" id="voiceBtn" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/>
+                <path class="voice-waves" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>
+              </svg>
+              <span id="voiceLabel">Voice on</span>
+            </button>
+            <button type="button" class="sound-btn" id="soundBtn" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+                <path class="sound-waves" d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11"/>
+              </svg>
+              <span id="soundLabel">Sound on</span>
+            </button>
+            <button type="button" class="sound-btn" id="testVoiceBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+                <path d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11"/>
+              </svg>
+              <span>Hear Hazel speak</span>
+            </button>
+          </div>
+        </div>
+        <p class="voice-status" id="voiceStatus" aria-live="polite"></p>
+
+        <label class="ask-label" for="question">What do you ask Hazel?</label>
+        <div class="ask-row">
+          <input id="question" type="text" maxlength="140" autocomplete="off"
+                 placeholder="Will my wish come true?" />
+          <button class="ask-btn" id="askBtn" type="submit">Ask Hazel</button>
+        </div>
+
+        <div class="panel-foot">
+          <button type="button" class="need-q" id="needQ">Need a question? Borrow one</button>
+          <button type="button" class="clear-btn" id="clearBtn" disabled>Clear questions</button>
+          <div class="coin-slot" aria-hidden="true">
+            <span>Insert coin</span>
+            <span class="slot-plate" id="slotPlate"></span>
+          </div>
+        </div>
+        <div class="coin" id="coin" aria-hidden="true">25</div>
+      </form>
+
+      <div class="slot-mouth" aria-hidden="true"></div>
+      <div class="cabinet-base"></div>
+    </div>
+    <div class="feet" aria-hidden="true"><i></i><i></i></div>
+  </div>
+
+  <!-- fortune card pops out here -->
+  <section class="card-zone" id="cardZone" aria-label="Your fortune card">
+    <div class="burst" id="burst" aria-hidden="true"></div>
+    <div class="card-placeholder" id="cardPlaceholder">Your fortune card will pop out of the slot above.</div>
+
+    <article class="fortune-card" id="fortuneCard" aria-live="polite">
+      <div class="card-emblem" aria-hidden="true"><svg width="54" height="40" viewBox="0 0 54 40"><circle cx="23" cy="20" r="12" fill="#ffd94d" stroke="#1b0f3a" stroke-width="3"/><circle cx="30" cy="15" r="10" fill="#fffaf0"/><path d="M42 8 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8z" fill="#7ed957" stroke="#1b0f3a" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <div class="card-flavor" id="cardFlavor">Witchy fortune</div>
+      <p class="card-question" id="cardQuestion"></p>
+      <p class="card-fortune" id="cardFortune" tabindex="-1"></p>
+      <div class="verdict" id="verdict"></div>
+      <div class="card-foot">
+        <span class="lucky-label">Lucky numbers</span>
+        <span id="luckyNumbers"></span>
+        <span class="lucky-symbol" id="luckySymbol" aria-hidden="true"></span>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="again-btn" id="againBtn">Ask another</button>
+        <button type="button" class="copy-btn" id="hearBtn">Hear fortune</button>
+        <button type="button" class="copy-btn" id="copyBtn">Copy fortune</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="history" id="history" aria-label="Fortunes from this visit">
+    <h2>Cards from this visit</h2>
+    <ul id="historyList"></ul>
+  </section>
+
+  <p class="sr-only" id="srStatus" aria-live="polite"></p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var FORTUNES = {
+    mystical: [
+      "The brew turned green for you, dearie — that's Hazel's color for yes. Your wish is already bubbling.",
+      "A door you've walked past a hundred times is rattling on its hinges. Knock this time, and mind the cat.",
+      "The moon's been keeping your secret, and frankly she's bored of it. It's coming out — and that's good news.",
+      "Something you lost is crawling back to you in disguise. Don't shoo it off the porch this time.",
+      "Tonight's answer arrives in an ordinary conversation. Listen sharp — Hazel won't repeat it twice.",
+      "The potion shows two roads and you grinning at both. Take the one with music. And better snacks.",
+      "An old dream isn't dead, it's been napping under the floorboards. Wake it gently and feed it once a week.",
+      "What you whisper to the dark, the dark tattles to the dawn. So whisper something brave, dearie.",
+      "A stranger's small kindness will unlock what all your pushing couldn't. Say thank you nicely.",
+      "The tide's turning your way. You'll feel it first as a sudden calm — don't argue with it.",
+      "Your next chapter starts with a sentence you almost didn't say. Spit it out, love. Politely.",
+      "The stars wrote your name in pencil, not ink. Plenty of room left to surprise them — and me.",
+      "Follow the sign that shows up twice. The third time, it flies off without you. Hazel knows.",
+      "A fork in the road? Nonsense. It's a broom in the road — hop on and pick the direction yourself."
+    ],
+    sassy: [
+      "Hazel's seen your plans. Bold. Questionable. Strangely likely to work — don't tell anyone I said so.",
+      "The brew says yes, but it also says hydrate and answer your messages, you gremlin.",
+      "Your future's bright. Your sleep schedule, however, is an insult to owls everywhere.",
+      "A big opportunity is coming. Try not to trip over your own excuses on the way, dearie.",
+      "The cauldron's foggy mostly because you keep asking questions at 2 a.m. Hazel needs her beauty sleep.",
+      "You'll get what you want right after you stop pretending you don't want it. Stubborn as a mule, you are.",
+      "Fortune favors the bold, and you are well overdue, so chop-chop. Hazel hasn't got all century. Well. She has. But still.",
+      "Hazel predicts a plot twist. No, she won't say which episode. Where's the fun in that?",
+      "Your luck is turning. Your laundry pile, sadly, is turning into a mountain. One miracle at a time.",
+      "The answer is yes. The follow-up you're brewing up? Also yes. Stop stalling and stir.",
+      "Someone's about to underestimate you. Let them, dearie. The reveal is Hazel's favorite part.",
+      "You're not stuck, you're simmering. There's a difference, and the lid comes off soon.",
+      "The stars reviewed your request: approved, with minor edits and one raised eyebrow — mine.",
+      "Good news is flying in on a broom. Hazel accepts tips in the form of you actually enjoying it."
+    ],
+    sweet: [
+      "You are closer than you think and kinder than you know, dearie. Both are working for you — even Hazel admits it.",
+      "A small good thing is on its way to you, just because you could use one. Hazel checked the brew twice.",
+      "That wish you barely whispered? Hazel heard it. Witches have excellent hearing, whatever the broom says.",
+      "Someone thinks of you fondly more often than you know. The cauldron doesn't lie about that, and neither do I.",
+      "Your next yes will feel easy. That's how you'll know it's the right one — no forcing, no fuss.",
+      "Rest is not falling behind. Even Hazel naps in her rocker, and the pot watches itself. Mostly.",
+      "A door is opening at exactly your pace. No rushing, dearie. Hazel will hold it for you.",
+      "You've survived every hard day so far. The streak continues, and it gets gentler — Hazel's put in a word.",
+      "Good news travels at the speed of an ordinary Tuesday. Keep an eye out and the kettle on.",
+      "The thing you're building slowly is built to last. Even grumpy old Hazel approves of your pace.",
+      "Love, luck, or a very good soup — something delightful is about to be shared with you.",
+      "Your heart already knows the answer. This card is just Hazel giving you permission to trust it.",
+      "A year from now you'll be glad you started exactly when you did: now-ish. So start, dearie.",
+      "You're somebody's good luck charm. Expect the favor returned — with interest, and maybe biscuits."
+    ]
+  };
+
+  var PROMPTS = [
+    "Will my wish come true?",
+    "Should I take the leap?",
+    "What is coming my way this month?",
+    "Is it time for a change?",
+    "What should I stop worrying about?",
+    "Will the plan work out?",
+    "What surprise is headed my way?",
+    "Should I say yes to the invitation?",
+    "What does the cauldron see in my future?",
+    "Is my luck about to turn?"
+  ];
+
+  var THINKING = [
+    "Stirring the cauldron…",
+    "The smoke is rising — mind your eyes…",
+    "Something's changing in the smoke…",
+    "There she is…"
+  ];
+
+  var SYMBOLS = ["☾","★","☀","♡","✿","⚡","☄","♞"];
+  var VERDICTS = ["YES","NO"];
+
+  var machine = document.getElementById("machine");
+  var form = document.getElementById("askForm");
+  var input = document.getElementById("question");
+  var askBtn = document.getElementById("askBtn");
+  var speech = document.getElementById("speech");
+  var card = document.getElementById("fortuneCard");
+  var placeholder = document.getElementById("cardPlaceholder");
+  var burst = document.getElementById("burst");
+  var coin = document.getElementById("coin");
+  var slotPlate = document.getElementById("slotPlate");
+  var srStatus = document.getElementById("srStatus");
+  var historyBox = document.getElementById("history");
+  var historyList = document.getElementById("historyList");
+  var clearBtn = document.getElementById("clearBtn");
+  var pendingTimer = null;
+
+  function updateClearBtn(){
+    clearBtn.disabled = !(input.value.trim() || historyList.children.length ||
+      card.classList.contains("pop") || busy);
+  }
+  input.addEventListener("input", updateClearBtn);
+
+  var flavor = "mystical";
+  var lastIndex = { mystical:-1, sassy:-1, sweet:-1 };
+  var busy = false;
+  var soundOn = true;
+  var promptIdx = Math.floor(Math.random() * PROMPTS.length);
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* background stars */
+  (function makeStars(){
+    var box = document.getElementById("stars");
+    for (var i = 0; i < 70; i++){
+      var s = document.createElement("i");
+      var size = 2 + Math.random() * 3;
+      s.style.width = size + "px"; s.style.height = size + "px";
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.top = (Math.random() * 100) + "%";
+      s.style.animationDelay = (Math.random() * 2.6) + "s";
+      box.appendChild(s);
+    }
+  })();
+
+  /* pupils follow the pointer */
+  var pupils = document.getElementById("pupils");
+  var pupilsCrone = document.getElementById("pupilsCrone");
+  document.addEventListener("pointermove", function(e){
+    var booth = machine.querySelector(".booth").getBoundingClientRect();
+    var cx = booth.left + booth.width / 2;
+    var cy = booth.top + booth.height * 0.42;
+    var dx = e.clientX - cx, dy = e.clientY - cy;
+    var dist = Math.sqrt(dx*dx + dy*dy) || 1;
+    var reach = Math.min(dist / 26, 7);
+    var shift = "translate(" + (dx/dist*reach) + "px," + (dy/dist*reach) + "px)";
+    pupils.style.transform = shift;
+    if (pupilsCrone) pupilsCrone.style.transform = shift;
+  }, { passive:true });
+
+  /* flavor picker */
+  var flavorBtns = form.querySelectorAll(".flavor");
+  flavorBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      flavor = btn.getAttribute("data-flavor");
+      flavorBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      say(flavor === "sassy" ? "Oh, you want it ornery. Brave dearie." :
+          flavor === "sweet" ? "A gentle brew, then." : "Into the cauldron we go…");
+    });
+  });
+
+  /* sound */
+  var audioCtx = null;
+  function tone(freq, start, dur, type, vol){
+    if (!soundOn) return;
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + start;
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(vol || 0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    }catch(e){ /* no audio, no problem */ }
+  }
+  function coinSound(){ tone(2093, 0, .18, "square", .05); tone(2637, .09, .3, "square", .05); }
+  function chimeSound(){ [880,1174.7,1568,2093].forEach(function(f,i){ tone(f, i*.09, .5, "sine", .1); }); }
+
+  var soundBtn = document.getElementById("soundBtn");
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    document.getElementById("soundLabel").textContent = soundOn ? "Sound on" : "Sound off";
+    soundBtn.querySelector(".sound-waves").style.opacity = soundOn ? "1" : "0.2";
+    if (soundOn) tone(1568, 0, .25, "sine", .08);
+  });
+
+  /* Hazel's voice — reads the fortune aloud.
+     iOS only lets speech start from inside the user's tap, and in practice
+     that means the click/keydown handler itself: speech queued from the
+     form's submit event, from a timer, or as a second queued utterance
+     was silently blocked on iPhone, while the single-utterance click on
+     "Hear fortune" worked. So the automatic path now mirrors the replay
+     path exactly — one combined utterance, spoken synchronously inside
+     the Ask click, never deferred, and no coin/chime audio competing
+     with it. */
+  var voiceOn = true;
+  var speechSupported = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  var voiceBtn = document.getElementById("voiceBtn");
+  var testVoiceBtn = document.getElementById("testVoiceBtn");
+  var hearBtn = document.getElementById("hearBtn");
+  var voiceStatus = document.getElementById("voiceStatus");
+  var speakToken = 0;
+  var pendingQueueTimer = null;
+  var speakWatchdog = null;
+  var mouthTimer = null;
+  var currentUtterances = []; /* keep refs: Chrome can GC queued utterances */
+  var cachedVoices = [];
+
+  function setVoiceStatus(msg){ voiceStatus.textContent = msg || ""; }
+
+  function refreshVoices(){
+    if (!speechSupported) return cachedVoices;
+    try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch(e){}
+    return cachedVoices;
+  }
+  if (speechSupported){
+    refreshVoices(); /* voices often load async; grab them again when ready */
+    if (window.speechSynthesis.addEventListener){
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+    document.addEventListener("pointerdown", refreshVoices, { passive:true });
+  }
+
+  function pickVoice(){
+    var voices = cachedVoices.length ? cachedVoices : refreshVoices();
+    if (!voices.length) return null; /* speak anyway: browser default voice */
+    /* Hazel is an old witch, not a showman: prefer women's voices —
+       named female voices first, then anything labelled female — and steer
+       away from deep male voices. If only a male voice exists it still
+       gets picked; the high pitch below lifts it into witch range. */
+    var preferred = ["samantha","aria","zira","jenny","ava","allison",
+                     "susan","catherine","karen","moira","tessa","fiona",
+                     "serena","veena","google us english"];
+    var male = ["aaron","daniel","alex","google uk english male",
+                "microsoft david","christopher","eric","guy","fred",
+                "junior","ralph","bruce","albert","lee","oliver"];
+    var novelty = ["zarvox","trinoids","whisper","bad news","good news",
+                   "bells","bubbles","cellos","organ","wobble","jester",
+                   "princess","bahh","boing","deranged","hysterical",
+                   "pipe organ","superstar"];
+    var best = null, bestScore = -Infinity;
+    voices.forEach(function(v){
+      var name = (v.name || "").toLowerCase();
+      var lang = (v.lang || "").toLowerCase().replace("_", "-");
+      var score = 0;
+      if (lang === "en-us") score += 30;
+      else if (lang.indexOf("en") === 0) score += 15;
+      else score -= 60;
+      if (v.default) score += 25;
+      if (v.localService) score += 10;
+      if (name.indexOf("female") !== -1) score += 40;
+      preferred.forEach(function(n, i){ if (name.indexOf(n) !== -1) score += 52 - i * 3; });
+      male.forEach(function(n){ if (name.indexOf(n) !== -1) score -= 45; });
+      novelty.forEach(function(n){ if (name.indexOf(n) !== -1) score -= 120; });
+      if (score > bestScore){ bestScore = score; best = v; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+
+  function clearSpeakTimers(){
+    if (pendingQueueTimer){ clearTimeout(pendingQueueTimer); pendingQueueTimer = null; }
+    if (speakWatchdog){ clearTimeout(speakWatchdog); speakWatchdog = null; }
+    if (mouthTimer){ clearTimeout(mouthTimer); mouthTimer = null; }
+  }
+
+  function stopSpeaking(){
+    speakToken++;
+    clearSpeakTimers();
+    currentUtterances = [];
+    machine.classList.remove("speaking");
+    if (speechSupported){
+      try {
+        var synth = window.speechSynthesis;
+        /* Only cancel when something is actually queued — an idle cancel()
+           right before the next speak() can eat that utterance on iOS. */
+        if (synth.speaking || synth.pending){
+          if (synth.paused) synth.resume();
+          synth.cancel();
+        }
+      } catch(e){}
+    }
+  }
+
+  /* Speak now, from inside the tap. texts queue in order. */
+  function speakNow(texts, opts){
+    opts = opts || {};
+    if (!speechSupported){
+      setVoiceStatus("Voice isn't available in this browser.");
+      return false;
+    }
+    if (!voiceOn && !opts.force) return false;
+    if (typeof texts === "string") texts = [texts];
+    texts = texts.filter(function(t){ return !!t; });
+    if (!texts.length) return false;
+
+    var synth = window.speechSynthesis;
+    var token = ++speakToken;
+    clearSpeakTimers();
+    currentUtterances = [];
+    var started = false, finished = 0;
+    var mood = opts.flavor || flavor;
+
+    function queue(){
+      if (token !== speakToken) return;
+      pendingQueueTimer = null;
+      try { if (synth.paused) synth.resume(); } catch(e){}
+      var voice = pickVoice();
+      texts.forEach(function(text){
+        var u = new SpeechSynthesisUtterance(text);
+        if (voice){ u.voice = voice; u.lang = voice.lang || "en-US"; }
+        else { u.lang = "en-US"; }
+        /* Hazel's delivery: high and quick — a playful old witch,
+           brighter and faster than any deep showman voice. */
+        if (mood === "sassy"){ u.pitch = 1.55; u.rate = 1.2; }
+        else if (mood === "sweet"){ u.pitch = 1.42; u.rate = 1.07; }
+        else { u.pitch = 1.48; u.rate = 1.13; }
+        u.volume = 1;
+        u.onstart = function(){
+          if (token !== speakToken) return;
+          started = true;
+          machine.classList.add("speaking");
+          if (opts.statusSpeaking) setVoiceStatus(opts.statusSpeaking);
+        };
+        u.onend = function(){
+          if (token !== speakToken) return;
+          finished++;
+          if (finished >= texts.length){
+            machine.classList.remove("speaking");
+            currentUtterances = [];
+            clearSpeakTimers();
+            if ("statusDone" in opts) setVoiceStatus(opts.statusDone);
+          }
+        };
+        u.onerror = function(ev){
+          if (token !== speakToken) return;
+          var err = ev && ev.error;
+          if (err === "canceled" || err === "interrupted") return;
+          machine.classList.remove("speaking");
+          setVoiceStatus("Hazel's voice was blocked. Tap \u201cHear Hazel speak\u201d to try again.");
+        };
+        currentUtterances.push(u);
+        try { synth.speak(u); }
+        catch(e){
+          setVoiceStatus("Hazel's voice was blocked. Tap \u201cHear Hazel speak\u201d to try again.");
+        }
+      });
+      /* If nothing ever starts, say so instead of failing silently. */
+      speakWatchdog = setTimeout(function(){
+        if (token === speakToken && !started){
+          machine.classList.remove("speaking");
+          setVoiceStatus("Hazel's voice didn't start. Check your volume and silent switch, then tap \u201cHear Hazel speak.\u201d");
+        }
+      }, 3500);
+      /* Safety net for the mouth animation if onend never fires. */
+      mouthTimer = setTimeout(function(){
+        if (token === speakToken) machine.classList.remove("speaking");
+      }, 4000 + texts.join(" ").length * 90);
+    }
+
+    /* Always queue synchronously, inside the tap — deferring to a timer
+       (even 90ms, to let a cancel() settle) puts speak() outside the
+       gesture and iOS blocks it silently. Worse, a blocked utterance can
+       leave synth.speaking stuck true, so every later ask took that
+       deferred path too. If something is still talking, cancel it and
+       speak in the same tick. */
+    try {
+      if (synth.speaking || synth.pending){
+        if (synth.paused) synth.resume();
+        synth.cancel();
+      }
+    } catch(e){}
+    queue();
+    return true;
+  }
+
+  function setVoice(on){
+    voiceOn = on;
+    voiceBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    document.getElementById("voiceLabel").textContent = on ? "Voice on" : "Voice off";
+    voiceBtn.querySelector(".voice-waves").style.opacity = on ? "1" : "0.2";
+    if (!on) stopSpeaking();
+  }
+
+  if (!speechSupported){
+    voiceOn = false;
+    voiceBtn.disabled = true;
+    testVoiceBtn.disabled = true;
+    hearBtn.disabled = true;
+    voiceBtn.setAttribute("aria-pressed", "false");
+    document.getElementById("voiceLabel").textContent = "Voice unavailable";
+    voiceBtn.querySelector(".voice-waves").style.opacity = "0.2";
+    setVoiceStatus("Voice isn't available in this browser.");
+  }
+  voiceBtn.addEventListener("click", function(){
+    if (voiceOn){ setVoice(false); return; }
+    setVoice(true);
+    say("Hazel speaks.");
+    speakNow("Hazel speaks, dearie.", {
+      statusSpeaking: "Hazel is speaking now \u2014 if you can't hear her, check your volume and silent switch.",
+      statusDone: "That's Hazel's voice. Ask a question and she'll speak your card aloud."
+    });
+  });
+  testVoiceBtn.addEventListener("click", function(){
+    if (!voiceOn) setVoice(true);
+    say("Hazel speaks!");
+    speakNow("Hazel the Witch speaks! Ask me anything, dearie, and mind the cauldron.", {
+      force: true,
+      statusSpeaking: "Hazel is speaking now \u2014 if you can't hear her, check your volume and silent switch.",
+      statusDone: "That's Hazel's voice. Ask a question and she'll speak your card aloud."
+    });
+  });
+
+  var speechTimer = null;
+  function say(text, sticky){
+    speech.textContent = text;
+    speech.classList.add("show");
+    clearTimeout(speechTimer);
+    if (!sticky) speechTimer = setTimeout(function(){ speech.classList.remove("show"); }, 3200);
+  }
+  setTimeout(function(){ say("Ask, dearie, ask…"); }, 700);
+
+  document.getElementById("needQ").addEventListener("click", function(){
+    input.value = PROMPTS[promptIdx % PROMPTS.length];
+    promptIdx++;
+    updateClearBtn();
+    input.focus();
+    say("A fine question, dearie. Now ask it properly — press the button.");
+  });
+
+  function pickFortune(){
+    var pool = FORTUNES[flavor];
+    var i;
+    do { i = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && i === lastIndex[flavor]);
+    lastIndex[flavor] = i;
+    return pool[i];
+  }
+
+  function luckyNumbers(){
+    var nums = [];
+    while (nums.length < 3){
+      var n = 1 + Math.floor(Math.random() * 49);
+      if (nums.indexOf(n) === -1) nums.push(n);
+    }
+    return nums.sort(function(a,b){ return a-b; });
+  }
+
+  function isYesNo(q){
+    return /^(should|will|can|could|is|are|do|does|did|would|am)\b/i.test(q.trim());
+  }
+
+  function starBurst(){
+    if (reduced) return;
+    burst.innerHTML = "";
+    var glyphs = ["★","✦","☾","✿","♡"];
+    var colors = ["#d81b74","#17b6c4","#ffd94d","#5b2a86","#ff6fae"];
+    for (var i = 0; i < 22; i++){
+      var el = document.createElement("i");
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.color = colors[i % colors.length];
+      el.style.fontSize = (14 + Math.random() * 18) + "px";
+      var angle = (i / 22) * Math.PI * 2 + Math.random() * .4;
+      var dist = 90 + Math.random() * 150;
+      el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      el.style.setProperty("--dy", (Math.sin(angle) * dist * .62 - 30) + "px");
+      el.style.setProperty("--rot", (Math.random() * 320 - 160) + "deg");
+      burst.appendChild(el);
+    }
+    setTimeout(function(){ burst.innerHTML = ""; }, 1100);
+  }
+
+  function dropCoin(){
+    var panel = form.getBoundingClientRect();
+    var slot = slotPlate.getBoundingClientRect();
+    coin.style.left = (slot.left - panel.left + slot.width/2 - 20) + "px";
+    coin.style.top = (slot.top - panel.top - 6) + "px";
+    coin.classList.remove("drop");
+    void coin.offsetWidth;
+    coin.classList.add("drop");
+  }
+
+  var currentFortuneText = "";
+  var currentSpokenText = "";
+
+  /* Runs from the Ask button's click (or Enter keydown) — NOT the form's
+     submit event. Speech queued in a submit handler never sounded on
+     iPhone; speech in the click handler (the "Hear fortune" replay) did. */
+  function handleAsk(e){
+    if (e) e.preventDefault();
+    if (busy) return;
+    var q = input.value.trim();
+    if (!q){
+      input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+      say("Ask me something first, dearie. The cauldron cannot read a blank mind. Well. It can. But ask anyway.");
+      input.focus();
+      return;
+    }
+    busy = true;
+    askBtn.disabled = true;
+    askBtn.textContent = "Hazel stirs…";
+    updateClearBtn();
+    /* Every reading starts with beautiful Hazel; the smoke does the rest. */
+    machine.classList.remove("transformed");
+
+    /* Pick the fortune now, inside the tap, and speak right here — iOS
+       won't start speech from a timer after the thinking pause. One
+       combined utterance (intro + fortune), exactly like the working
+       "Hear fortune" replay: a second queued utterance can be dropped
+       on iOS. The intro fills the thinking pause so the fortune itself
+       lands as the card pops out. */
+    var askFlavor = flavor;
+    var fortune = pickFortune();
+    var nums = luckyNumbers();
+    var symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+    var verdictText = isYesNo(q) ?
+      VERDICTS[Math.floor(Math.random() * VERDICTS.length)] : "";
+    var spoken = fortune + (verdictText ? " " + verdictText + "." : "");
+    currentSpokenText = spoken;
+    var intro = askFlavor === "sassy" ? "Oh, this is a good one, dearie... listen..." :
+                askFlavor === "sweet" ? "Listen closely, my dear..." :
+                                        "The cauldron bubbles and churns... listen closely...";
+    if (voiceOn){
+      speakNow(intro + " " + spoken, {
+        flavor: askFlavor,
+        force: true,
+        statusSpeaking: "Hazel is speaking now — if you can't hear her, check your volume and silent switch.",
+        statusDone: ""
+      });
+    } else {
+      setVoiceStatus("");
+    }
+
+    /* retract any card already out */
+    if (card.classList.contains("pop")){
+      card.classList.remove("pop");
+      card.classList.add("retract");
+    }
+
+    dropCoin();
+    /* No coin/chime audio while Hazel is talking — on iOS the WebAudio
+       sounds compete with speechSynthesis for the audio session and can
+       swallow the voice. They still play when the voice is off. */
+    if (!voiceOn) coinSound();
+    machine.classList.add("thinking");
+    say(THINKING[Math.floor(Math.random() * THINKING.length)], true);
+    srStatus.textContent = "Hazel is stirring her cauldron.";
+
+    var wait = reduced ? 250 : 2900;
+    pendingTimer = setTimeout(function(){
+      pendingTimer = null;
+      machine.classList.remove("thinking");
+      machine.classList.add("transformed");
+
+      var flavorNames = { mystical: "Witchy", sassy: "Ornery", sweet: "Sweet" };
+      document.getElementById("cardFlavor").textContent =
+        (flavorNames[askFlavor] || "Witchy") + " fortune";
+      document.getElementById("cardQuestion").textContent = "“" + q + "”";
+      document.getElementById("cardFortune").textContent = fortune;
+
+      var verdict = document.getElementById("verdict");
+      if (verdictText){
+        verdict.textContent = verdictText;
+        verdict.classList.add("show");
+      } else {
+        verdict.classList.remove("show");
+      }
+
+      var ln = document.getElementById("luckyNumbers");
+      ln.innerHTML = "";
+      nums.forEach(function(n){
+        var b = document.createElement("span");
+        b.className = "lucky-ball"; b.textContent = n;
+        ln.appendChild(b);
+      });
+      document.getElementById("luckySymbol").textContent = symbol;
+
+      currentFortuneText = "Hazel the Witch says: " + fortune +
+        (verdictText ? " (" + verdictText + ")" : "") +
+        " Lucky numbers: " + nums.join(", ") + ".";
+
+      placeholder.style.display = "none";
+      card.classList.remove("retract");
+      void card.offsetWidth;
+      card.classList.add("pop");
+      starBurst();
+      if (!voiceOn) chimeSound();
+      say("Your card, dearie. No refunds on destiny.");
+      srStatus.textContent = "Your fortune: " + fortune;
+      /* Hazel's voice was already queued inside the tap (see above). */
+
+      /* history */
+      var li = document.createElement("li");
+      var b = document.createElement("b");
+      b.textContent = askFlavor + " · " + q;
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(fortune));
+      historyList.insertBefore(li, historyList.firstChild);
+      if (historyList.children.length > 1) historyBox.classList.add("show");
+
+      busy = false;
+      askBtn.disabled = false;
+      askBtn.textContent = "Ask Hazel";
+      updateClearBtn();
+
+      setTimeout(function(){
+        card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      }, reduced ? 0 : 350);
+    }, wait);
+  }
+
+  /* The tap itself starts everything (see handleAsk). Click preventDefault
+     stops the form submitting as well; Enter in the input and any other
+     submit path route through the same handler, and the busy guard keeps
+     a double-fire from asking twice. */
+  askBtn.addEventListener("click", handleAsk);
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter") handleAsk(e);
+  });
+  form.addEventListener("submit", handleAsk);
+
+  clearBtn.addEventListener("click", function(){
+    stopSpeaking();
+    if (pendingTimer){ clearTimeout(pendingTimer); pendingTimer = null; }
+    busy = false;
+    askBtn.disabled = false;
+    askBtn.textContent = "Ask Hazel";
+    machine.classList.remove("thinking");
+    machine.classList.remove("transformed");
+    input.value = "";
+    historyList.innerHTML = "";
+    historyBox.classList.remove("show");
+    card.classList.remove("pop", "retract");
+    placeholder.style.display = "";
+    currentFortuneText = "";
+    currentSpokenText = "";
+    setVoiceStatus("");
+    burst.innerHTML = "";
+    updateClearBtn();
+    say("All clear. The cauldron forgets every question. Hazel pretends to.");
+    srStatus.textContent = "Questions cleared.";
+    input.focus();
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    stopSpeaking();
+    machine.classList.remove("transformed");
+    card.classList.remove("pop");
+    card.classList.add("retract");
+    input.value = "";
+    updateClearBtn();
+    say("Another question? Oh, very well — Hazel's listening.");
+    setTimeout(function(){
+      input.focus();
+      input.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    }, reduced ? 0 : 380);
+  });
+
+  hearBtn.addEventListener("click", function(){
+    if (!currentSpokenText) return;
+    if (!voiceOn) setVoice(true);
+    speakNow(currentSpokenText, {
+      force: true,
+      statusSpeaking: "Hazel is speaking now — if you can't hear her, check your volume and silent switch.",
+      statusDone: ""
+    });
+  });
+
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function(){
+    function done(){
+      copyBtn.textContent = "Copied!";
+      setTimeout(function(){ copyBtn.textContent = "Copy fortune"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentFortuneText).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = currentFortuneText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
