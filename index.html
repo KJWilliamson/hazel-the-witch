@@ -383,6 +383,40 @@
     .toggles{align-self:flex-end}
     .fortune-card{padding:22px 18px 18px}
   }
+
+  /* Phone: keep Hazel, the smoke, and Ask on one screen */
+  @media (max-width:700px){
+    main{padding:6px 8px 34px}
+    .intro{display:none}
+    .cabinet{padding:6px 20px 0;border-radius:120px 120px 20px 20px}
+    .bulbs-side{top:92px;bottom:86px}
+    .bulb{width:11px;height:11px}
+    .sign{padding:4px 6px 2px}
+    .sign .bulbs-top{gap:9px}
+    .sign-name{font-size:2.35rem}
+    .sign-sub{margin-top:2px;font-size:.58rem}
+    .booth{width:min(100%,calc(40dvh * 1.106));margin:5px auto 0;border-width:4px;border-radius:110px 110px 14px 14px}
+    .speech{top:34px;right:10px;font-size:.8rem;padding:6px 9px}
+    .panel{margin-top:8px;padding:10px 10px 9px;border-width:4px;border-radius:14px}
+    .panel-top{flex-direction:column;align-items:stretch;gap:6px}
+    .flavors{flex-wrap:nowrap;gap:6px}
+    .flavor{flex:1;min-height:38px;padding:4px 4px;font-size:.88rem}
+    .toggles{justify-content:center;gap:5px;flex-wrap:nowrap}
+    .sound-btn{min-height:34px;padding:3px 7px;font-size:.72rem;white-space:nowrap}
+    .voice-status{margin-top:5px;font-size:.8rem}
+    label.ask-label{margin:7px 0 5px;font-size:.98rem}
+    .ask-row{flex-direction:row;gap:7px}
+    .ask-row input{padding:8px 10px;font-size:1rem}
+    .ask-btn{width:auto;padding:8px 13px;font-size:1rem;white-space:nowrap}
+    .panel-foot{margin-top:7px;gap:6px;flex-wrap:nowrap}
+    .need-q{font-size:.8rem;padding:4px 0}
+    .clear-btn{min-height:34px;padding:3px 8px;font-size:.75rem}
+    .coin-slot{display:none}
+    .slot-mouth{margin:9px 18px 0;height:21px}
+    .cabinet-base{height:10px}
+    .card-zone{min-height:0}
+    .card-placeholder{margin-top:14px;padding:16px 12px}
+  }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   }
@@ -1450,6 +1484,9 @@
       card.classList.add("retract");
     }
 
+    /* Bring the whole booth back into view instantly, before the smoke
+       starts, so the transformation is never missed off-screen. */
+    machine.scrollIntoView({ behavior: "auto", block: "start" });
     dropCoin();
     /* No coin/chime audio while Hazel is talking — on iOS the WebAudio
        sounds compete with speechSynthesis for the audio session and can
@@ -1518,7 +1555,7 @@
 
       setTimeout(function(){
         card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-      }, reduced ? 0 : 350);
+      }, reduced ? 0 : 1400);
     }, wait);
   }
 
